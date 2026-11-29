@@ -1,6 +1,6 @@
 # AE64 Control
 
-[English](README.md) · **Tiếng Việt**
+[English](README.upstream.md) · **Tiếng Việt**
 
 Driver cục bộ cho dòng phím Everglide AE64: chỉnh hành trình (Actuation, Rapid Trigger, Deadzone),
 keymap, đèn, macro… trực tiếp qua WebHID.
