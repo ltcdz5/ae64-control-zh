@@ -28,10 +28,14 @@ export function switchImage(id: number): string | undefined {
   return IMAGES[String(id)];
 }
 
+/** Chinese names of the makers that have one; other brands stay as shipped. */
+const BRAND_ZH: Readonly<Record<string, string>> = { Everglide: '江湾', Gateron: '佳达隆' };
+
 /** The maker to show, or null when it is unknown. */
 export function switchBrand(id: number): string | null {
   const b = NAMES[String(id)]?.brand;
-  return b && b !== 'Unknown' ? b : null;
+  if (!b || b === 'Unknown') return null;
+  return locale.value === 'zh' ? (BRAND_ZH[b] ?? b) : b;
 }
 
 /** A maker gets its own picker tab from this many switches in the catalog; the rest share the Other tab. */
@@ -70,9 +74,10 @@ export function makerTabOf(tabs: readonly { id: string; entries: readonly { id: 
   return tabs.find((t) => t.entries.some((e) => e.id === id))?.id ?? '';
 }
 
-const DISPLAY: Record<string, string> = { JIANGWAN: 'Everglide', GATERON: 'Gateron' };
+const DISPLAY: Readonly<Record<string, string>> = { JIANGWAN: 'Everglide', GATERON: 'Gateron' };
+const DISPLAY_ZH: Readonly<Record<string, string>> = { JIANGWAN: '江湾', GATERON: '佳达隆', TTC: '正牌科电' };
 
 /** Display name of a catalog group (internal key unchanged): the driver files Everglide under 江湾, romanised JIANGWAN. */
 export function groupName(group: string): string {
-  return DISPLAY[group] ?? group;
+  return (locale.value === 'zh' ? DISPLAY_ZH[group] : undefined) ?? DISPLAY[group] ?? group;
 }

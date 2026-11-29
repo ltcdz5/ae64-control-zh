@@ -1,6 +1,6 @@
 # AE64 Control 简体中文版
 
-> Everglide AE64 Pro / AE64 Max（星闪悦动）的本地键盘驱动：界面全中文，免安装 Windows 便携版，直接通过 WebHID 读写键盘。
+> 江湾（Everglide）AE64 Pro / AE64 Max 的本地键盘驱动：界面全中文，免安装 Windows 便携版，直接通过 WebHID 读写键盘。
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
@@ -14,7 +14,7 @@
 - 解压后双击 `AE64 Control 中文版.exe`，无需安装、不写注册表
 - 首次运行若弹出 SmartScreen，选择「更多信息 → 仍要运行」（未做代码签名）
 
-支持键盘：**AE64 Pro**（USB `1CA6:300A` / 板卡 `0030000A`）、**AE64 Max**（USB `1CA6:300D` / 板卡 `0030000D`）。
+支持键盘：**AE64 Pro**（江湾 Everglide，USB `1CA6:300A` / 板卡 `0030000A`）、**AE64 Max**（USB `1CA6:300D` / 板卡 `0030000D`）。
 
 ## 功能
 
@@ -112,4 +112,4 @@ src-tauri/         上游 Tauri 外壳（本仓库未使用）
 
 ### English
 
-A Simplified-Chinese localization of [NovaSeele/ae64-driver](https://github.com/NovaSeele/ae64-driver) v0.3.1, packaged as a portable Windows app (Electron + WebHID auto-grant). Full Chinese UI with switch model names from the vendor catalog. Download the portable zip from [Releases](../../releases). MIT licensed.
+A Simplified-Chinese localization of [NovaSeele/ae64-driver](https://github.com/NovaSeele/ae64-driver) v0.3.1, packaged as a portable Windows app (Electron + WebHID auto-grant). Full Chinese UI with switch model names from the vendor catalog. For the JiangWan (Everglide) AE64 Pro / AE64 Max. Download the portable zip from [Releases](../../releases). MIT licensed.

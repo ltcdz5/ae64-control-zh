@@ -86,7 +86,7 @@ export const gamepadZh: Record<keyof typeof gamepadVi, string> = {
   'gp.maxBody': '尚无固件让 AE64 Max 充当手柄。实验性 XInput 固件仅运行在 AE64 Pro 上。',
   'gp.stockTitle': '需要 XInput 固件（实验性）',
   'gp.stockBody': 'AE64 Pro 的出厂固件 {version} 没有手柄模式。要把键盘当 Xbox 手柄用，需要实验性 XInput 固件。',
-  'gp.factThirdParty': 'XInput 固件由第三方制作，并非 Everglide 出品。',
+  'gp.factThirdParty': 'XInput 固件由第三方制作，并非江湾（Everglide）出品。',
   'gp.factUntested': '尚未有人在真实键盘上运行过；仅在模拟中测试过。',
   'gp.factKeymap': '按键映射中的手柄键值不会把按键变成手柄。',
   'gp.openFirmware': '打开固件页',

@@ -19,7 +19,7 @@ import { en } from './en';
 
 export const base = {
   'app.name': 'AE64 Control',
-  'app.tagline': 'Everglide AE64 系列（Max、Pro）的本地驱动；也可查看同平台的其他键盘',
+  'app.tagline': '江湾（Everglide）AE64 系列（Max、Pro）的本地驱动；也可查看同平台的其他键盘',
 
   // navigation
   'nav.configure': '配置',
@@ -222,7 +222,7 @@ export const base = {
 
   // help
   'help.title': 'AE64 Control',
-  'help.body': 'Everglide AE64 系列（AE64 Max、AE64 Pro）的驱动。通过 WebHID 连接。所有更改自动写入键盘，支持撤销/重做（Ctrl+Z / Ctrl+Y）。同平台的其他键盘以查看模式打开：可读取布局、行程、按键映射和灯光，可做按键测试，但不写入键盘。',
+  'help.body': '江湾（Everglide）AE64 系列（AE64 Max、AE64 Pro）的驱动。通过 WebHID 连接。所有更改自动写入键盘，支持撤销/重做（Ctrl+Z / Ctrl+Y）。同平台的其他键盘以查看模式打开：可读取布局、行程、按键映射和灯光，可做按键测试，但不写入键盘。',
   'help.shortcuts': '快捷键',
   'help.shortcutUndo': '撤销 / 重做',
   'help.shortcutSelect': '取消选择按键',
