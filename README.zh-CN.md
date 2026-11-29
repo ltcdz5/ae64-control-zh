@@ -24,6 +24,7 @@ Everglide AE64 Pro / AE64 Max（星闪悦动，USB `1CA6:300A` / `1CA6:300D`）�
 | --- | --- |
 | `src/i18n/zh.ts` | 主词条表（导航、设备、通用组件等） |
 | `src/i18n/zh/*.ts` | 14 个页面模块：概览、性能、按键映射、配置、设备设置、灯光、校准、宏、打字测试、行程测量、高级键、诊断、固件、手柄 |
+| `src/data/switch-name-zh.json` | 77 个轴体型号的中文名（取自厂商轴体目录的 `axis_name`），中文界面下优先显示 |
 | `src/i18n/locale.ts` | `Locale` 增加 `zh`，并按系统语言自动选择 |
 | `src/components/shell/SidebarFooter.vue` | 语言切换器加入「中」 |
 
@@ -60,6 +61,7 @@ npx electron-packager electron-app "AE64 Control 中文版" ^
 
 - Windows 11，AE64 Pro：启动即显示 `AE64 Pro 已连接 · 0.5 ms`，固件 `0.1.0.0`，回报率 `8000 Hz`
 - 界面 9 个主页面全部中文，语言切换正常
+- 轴体页显示中文型号（雪曜轴、冰曜轴、库里南轴、圣心万磁王），切到 EN 仍显示英文原名
 - 打包后的 zip 解压到新目录单独运行，连接与保存均正常
 
 ## 延迟调参建议

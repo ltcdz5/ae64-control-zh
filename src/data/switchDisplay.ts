@@ -2,11 +2,18 @@
 // shown comes from here; the firmware triple stays in src/protocol/switches.ts and the write guard never reads this.
 // Source: the reviewer's switch-display.json (name sources and confidence kept in the spec workspace).
 import display from './switch-display.json';
+import displayZh from './switch-name-zh.json';
+import { locale } from '../i18n/locale';
 
 const NAMES: Readonly<Record<string, { name: string; brand: string }>> = display;
+const NAMES_ZH: Readonly<Record<string, string>> = displayZh;
 
-/** The English name of a catalog switch (falls back to the catalog name if one is ever missing). */
+/** The display name of a catalog switch: Chinese in the zh locale, otherwise English (falls back to the catalog name). */
 export function switchName(entry: { id: number; name: string }): string {
+  if (locale.value === 'zh') {
+    const zh = NAMES_ZH[String(entry.id)];
+    if (zh) return zh;
+  }
   return NAMES[String(entry.id)]?.name ?? entry.name;
 }
 
