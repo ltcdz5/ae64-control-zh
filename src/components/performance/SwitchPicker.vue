@@ -24,7 +24,7 @@ import {
   foldText, newCustomUid, readyToCustomLike, userToCustomLike,
 } from '../../data/customSwitch';
 import type { CustomLike, CustomSwitch } from '../../data/customSwitch';
-import { INCOMPATIBLE_SWITCHES, READY_BOUNDS, READY_SWITCHES, findReadySwitch } from '../../data/readySwitches';
+import { INCOMPATIBLE_SWITCHES, READY_BOUNDS, READY_SWITCHES, findReadySwitch, readyMaker, readyName } from '../../data/readySwitches';
 import type { ReadyNote, ReadySwitch } from '../../data/readySwitches';
 import type { ParsedPack } from '../../data/switchPack';
 import { makerTabOf, makerTabs, OTHER_TAB, switchBrand, switchName } from '../../data/switchDisplay';
@@ -161,12 +161,12 @@ const packOpen = ref(false);
 const atMax = computed(() => perf.customSwitches.length >= CUSTOM_SWITCH_MAX);
 
 const foldedQuery = computed(() => foldText(query.value));
-const matchesQuery = (maker: string, name: string, aka?: string) =>
-  !foldedQuery.value || foldText(`${maker} ${name} ${aka ?? ''}`).includes(foldedQuery.value);
+const matchesQuery = (...parts: (string | undefined)[]) =>
+  !foldedQuery.value || foldText(parts.filter(Boolean).join(' ')).includes(foldedQuery.value);
 
-const readyFiltered = computed(() => READY_SWITCHES.filter((r) => matchesQuery(r.maker, r.name, r.aka)));
+const readyFiltered = computed(() => READY_SWITCHES.filter((r) => matchesQuery(readyMaker(r), readyName(r), r.maker, r.name, r.aka)));
 const mineFiltered = computed(() => perf.customSwitches.filter((u) => matchesQuery(u.maker, u.name)));
-const badFiltered = computed(() => INCOMPATIBLE_SWITCHES.filter((b) => matchesQuery(b.maker, b.name)));
+const badFiltered = computed(() => INCOMPATIBLE_SWITCHES.filter((b) => matchesQuery(readyMaker(b), readyName(b), b.maker, b.name)));
 const noSearchMatch = computed(() =>
   Boolean(foldedQuery.value) && !readyFiltered.value.length && !mineFiltered.value.length && !badFiltered.value.length,
 );
@@ -332,7 +332,7 @@ function userSecondLine(u: CustomSwitch): string {
 }
 
 function readyAria(r: ReadySwitch): string {
-  return [r.name, r.maker, `${mm(r.travelUm)} mm`, readySecondLine(r), t('csw.readyName')].filter(Boolean).join(', ');
+  return [readyName(r), readyMaker(r), `${mm(r.travelUm)} mm`, readySecondLine(r), t('csw.readyName')].filter(Boolean).join(', ');
 }
 
 function userAria(u: CustomSwitch): string {
@@ -839,8 +839,8 @@ const subViewStyle = computed(() => (bodyHeightPx.value ? { height: `${bodyHeigh
                 >
                   <SwitchSwatch color="" custom />
                   <span class="sw-opt__text">
-                    <span class="sw-opt__brand">{{ r.maker }}</span>
-                    <span class="sw-opt__name" :title="r.name">{{ r.name }}</span>
+                    <span class="sw-opt__brand">{{ readyMaker(r) }}</span>
+                    <span class="sw-opt__name" :title="readyName(r)">{{ readyName(r) }}</span>
                     <span class="sw-opt__meta">
                       <span class="sw-opt__mm">{{ mm(r.travelUm) }}<small>mm</small></span>
                       <span v-if="inUse.get(`custom:${r.uid}`)" class="sw-opt__tag">
@@ -931,12 +931,12 @@ const subViewStyle = computed(() => (bodyHeightPx.value ? { height: `${bodyHeigh
                   aria-checked="false"
                   aria-disabled="true"
                   tabindex="-1"
-                  :aria-label="[b.name, b.maker, t('csw.badMeta'), t('csw.badName')].filter(Boolean).join(', ')"
+                  :aria-label="[readyName(b), readyMaker(b), t('csw.badMeta'), t('csw.badName')].filter(Boolean).join(', ')"
                 >
                   <SwitchSwatch color="" custom />
                   <span class="sw-opt__text">
-                    <span class="sw-opt__brand">{{ b.maker }}</span>
-                    <span class="sw-opt__name" :title="b.name">{{ b.name }}</span>
+                    <span class="sw-opt__brand">{{ readyMaker(b) }}</span>
+                    <span class="sw-opt__name" :title="readyName(b)">{{ readyName(b) }}</span>
                     <span class="csw-borrow" :title="t('csw.badMeta')">{{ t('csw.badMeta') }}</span>
                   </span>
                 </button>

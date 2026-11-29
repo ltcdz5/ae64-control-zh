@@ -1,6 +1,8 @@
 // Shipped ready-made custom switches and incompatible (S-pole down) switches (DESIGN CSW §5.6, §4.4).
 // Data comes from static src/data/ready-switches.json (never fetched at runtime, never edited by hand).
 import raw from './ready-switches.json';
+import zh from './ready-name-zh.json';
+import { locale } from '../i18n/locale';
 
 export type ReadyNote = 'multiMagnet' | 'polarityUnknown' | 'travelConflict' | 'rangeClamped' | 'lowConfidence' | 'samePart';
 
@@ -75,6 +77,18 @@ export const READY_SWITCHES: readonly ReadySwitch[] = Object.freeze(
 export const INCOMPATIBLE_SWITCHES: readonly IncompatibleSwitch[] = Object.freeze(
   [...data.incompatible].sort(byDisplayOrder).map((s) => Object.freeze({ ...s })),
 );
+
+const ZH_NAMES: Readonly<Record<string, { name: string; maker: string }>> = zh;
+
+/** Chinese label of a ready-made switch; falls back to the shipped English name. */
+export function readyName(s: { uid: string; name: string }): string {
+  return (locale.value === 'zh' && ZH_NAMES[s.uid]?.name) || s.name;
+}
+
+/** Chinese maker of a ready-made switch; falls back to the shipped English maker. */
+export function readyMaker(s: { uid: string; maker: string }): string {
+  return (locale.value === 'zh' && ZH_NAMES[s.uid]?.maker) || s.maker;
+}
 
 export function findReadySwitch(uid: string): ReadySwitch | undefined {
   return READY_SWITCHES.find((s) => s.uid === uid);

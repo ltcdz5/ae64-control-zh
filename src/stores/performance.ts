@@ -15,7 +15,7 @@ import {
   removeAssignments, userToCustomLike, writeCustomSwitches, writeGenericDecl,
 } from '../data/customSwitch';
 import type { CustomLike, CustomSwitch, GenericDecl } from '../data/customSwitch';
-import { READY_BOUNDS, READY_SWITCHES } from '../data/readySwitches';
+import { READY_BOUNDS, READY_SWITCHES, readyName } from '../data/readySwitches';
 import { switchName } from '../data/switchDisplay';
 import { t as tr } from '../i18n/vi';
 import { useDeviceStore } from './device';
@@ -172,7 +172,7 @@ function formatUmMm(rangeUm: number): string {
 
 /** Shown name of a custom switch (generic uses csw.genericLabel with the declared travel, §5.7). */
 export function customSwitchName(c: CustomLike): string {
-  return c.uid === GENERIC_UID ? tr('csw.genericLabel', { mm: formatUmMm(c.rangeUm) }) : c.name;
+  return c.uid === GENERIC_UID ? tr('csw.genericLabel', { mm: formatUmMm(c.rangeUm) }) : readyName(c);
 }
 
 const READY_AS_CUSTOM: readonly CustomLike[] = Object.freeze(READY_SWITCHES.map(readyToCustomLike));

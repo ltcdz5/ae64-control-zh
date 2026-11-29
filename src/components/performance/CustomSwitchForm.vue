@@ -10,7 +10,7 @@ import {
   cleanText, coefFromTravel, foldText, newCustomUid, suggestCurve,
 } from '../../data/customSwitch';
 import type { CustomCurve, CustomSwitch } from '../../data/customSwitch';
-import { READY_BOUNDS } from '../../data/readySwitches';
+import { READY_BOUNDS, readyMaker, readyName } from '../../data/readySwitches';
 import type { ReadySwitch } from '../../data/readySwitches';
 import { groupName, makerTabs, switchBrand, switchName } from '../../data/switchDisplay';
 import { coefBounds, findSwitch, rangeBounds } from '../../protocol/switches';
@@ -150,8 +150,8 @@ function initForm() {
 
   if (props.mode === 'copy' && props.copyFrom) {
     const r = props.copyFrom;
-    name.value = makeCopyName(r.name);
-    maker.value = r.maker;
+    name.value = makeCopyName(readyName(r));
+    maker.value = readyMaker(r);
     travelMm.value = r.travelUm / 1000;
     note.value = '';
     color.value = '';
