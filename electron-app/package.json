@@ -1,0 +1,8 @@
+{
+  "name": "ae64-control-zh",
+  "productName": "AE64 Control 中文版",
+  "version": "0.3.1",
+  "description": "AE64 Control (Chinese) — local WebHID driver for Everglide AE64 Max / Pro",
+  "main": "main.js",
+  "private": true
+}
